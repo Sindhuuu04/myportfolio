@@ -1,0 +1,10 @@
+YOUR PHOTO
+==========
+Put your photo here (replace the placeholder):
+
+    public/img/img.jpg
+
+In VS Code: Explorer > public > img > drag your photo in, name it  img.jpg
+(or just overwrite the existing img.jpg). Square, 600x600+ px, under 500 KB.
+Different name? Edit `photo:` in src/data.js, e.g. photo: '/img/me.png'
+Do NOT put it in src/. If the file is missing/broken, your initials show instead.
