@@ -1,10 +1,10 @@
 // EDIT YOUR CONTENT HERE. Components never need to change for text updates.
 export const profile = {
-  name: "Sindhu Harshitha Thoviti",
+  name: "Sindhu Harshitha",
   role: "Software Developer",
   tagline:
     "I build enterprise integrations on Google Cloud, and AI agents that fix them without a human in the loop.",
-  available: "Open to freelance and part-time work", // set to '' to hide the badge
+  available: "", // set to '' to hide the badge
   email: "sindhuharshithathoviti@gmail.com",
   links: [
     { label: "GitHub", href: "https://github.com/Sindhuuu04" },
@@ -13,7 +13,7 @@ export const profile = {
   ],
   photo: "/img/img.jpg", // put your photo at public/img/img.jpg
   about: [
-    "I work at Bristlecone on Google's Integration Connectors in the GCP ecosystem: Java, REST APIs, microservices, OAuth and enterprise messaging. I trace customer-reported failures to the root cause, ship the fix and document it for the team.",
+    "I work at Bristlecone on Google's Integration Connectors in the GCP ecosystem: Java, REST APIs, microservices, OAuth and enterprise messaging. I trace integration failures to the root cause, ship the fix and document it for the team.",
     "Lately I'm focused on generative AI and automation. I replaced a fully manual integration-fixing process with an AI agent, and my side projects now explore multi-agent systems and full-stack products. I started in data analytics and deep learning, so I like measuring whether things actually work.",
   ],
 };
@@ -182,7 +182,7 @@ export const stats = [
   { n: "142K", l: "bookings analysed in hotel project" },
   { n: "20+", l: "enterprise connectors upgraded" },
 ];
-export const orbit = ["Java", "GCP", "AI Agents", "React", "OAuth"];
+export const orbit = [];
 
 export const roles = [
   "Integration Engineer",

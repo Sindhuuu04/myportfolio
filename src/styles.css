@@ -95,3 +95,12 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:30px}
 .chat-body{padding:18px 20px;display:flex;flex-direction:column;gap:10px}.chat-body p{margin:0;max-width:85%;padding:10px 16px;border-radius:16px 16px 16px 4px;background:color-mix(in srgb,var(--a) 14%,transparent);animation:pop .3s}
 .chat-body p.me{align-self:flex-end;border-radius:16px 16px 4px 16px;background:var(--a);color:#fff}.chat .btn{margin:0 20px 20px}
 @media(max-width:860px){.exp{grid-template-columns:1fr}.exp-list button[aria-selected=true]{transform:none}}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 26px;line-height:1;white-space:nowrap}
+.socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.social{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;transition:.2s}
+.social svg{font-size:18px;color:var(--a)}
+.social:hover{border-color:var(--a);transform:translateY(-3px)}
+.chips span,.skillpop span{display:inline-flex;align-items:center;gap:8px}
+.ico{font-size:1.15em;color:var(--a);flex:none}
+@media(max-width:860px){.btns,.socials{justify-content:center}}
