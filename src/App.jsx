@@ -5,13 +5,23 @@ import {
   projects,
   skills,
   education,
+  achievements,
+  certifications,
   stats,
   orbit,
   roles,
 } from "./data.js";
 import { Ico, LINK_ICONS, FaEnvelope, FaArrowRight } from "./icons.jsx";
 
-const NAV = ["about", "experience", "projects", "skills", "contact"];
+const NAV = [
+  "about",
+  "experience",
+  "projects",
+  "skills",
+  "education",
+  "achievements",
+  "contact",
+];
 
 function useTyped(words) {
   const [t, setT] = useState("");
@@ -235,8 +245,6 @@ export default function App() {
   );
   const [filter, setFilter] = useState("all");
   const [open, setOpen] = useState(null);
-  const [exp, setExp] = useState(0);
-  const [cat, setCat] = useState(Object.keys(skills)[0]);
   const [prog, setProg] = useState(0);
   const frame = useRef();
   const role = useTyped(roles);
@@ -267,8 +275,6 @@ export default function App() {
     frame.current.style.transform = `translate(${(e.clientX - b.left - b.width / 2) / 40}px,${(e.clientY - b.top - b.height / 2) / 40}px)`;
   };
   const shown = projects.filter((p) => filter === "all" || p.status === filter);
-  const J = experience[exp];
-
   return (
     <>
       <div className="progress" style={{ width: prog + "%" }} />
@@ -378,31 +384,31 @@ export default function App() {
         <section id="experience">
           <Reveal>
             <h2>Experience</h2>
-            <div className="exp">
-              <div className="exp-list" role="tablist">
-                {experience.map((j, i) => (
-                  <button
-                    key={j.when}
-                    role="tab"
-                    aria-selected={exp === i}
-                    onClick={() => setExp(i)}
-                  >
-                    <small>{j.when}</small>
-                    {j.role}
-                  </button>
-                ))}
-              </div>
-              <div className="exp-panel" key={exp}>
-                <h3>{J.role}</h3>
-                <p className="org">
-                  {J.org} · {J.when}
-                </p>
-                <ul>
-                  {J.points.map((p, i) => (
-                    <li key={i}>{p}</li>
-                  ))}
-                </ul>
-              </div>
+            <div className="xp">
+              {experience.map((job) => (
+                <div className="xp-row" key={`${job.role}-${job.when}`}>
+                  <div className="logo-badge" aria-hidden="true">
+                    <span>
+                      {job.org
+                        .split(",")[0]
+                        .split(" ")
+                        .map((word) => word[0])
+                        .slice(0, 2)
+                        .join("")}
+                    </span>
+                  </div>
+                  <article className="xp-card">
+                    <h3>{job.role}</h3>
+                    <p className="when">{job.when}</p>
+                    <p className="org">{job.org}</p>
+                    <ul>
+                      {job.points.map((point, i) => (
+                        <li key={i}>{point}</li>
+                      ))}
+                    </ul>
+                  </article>
+                </div>
+              ))}
             </div>
           </Reveal>
         </section>
@@ -427,8 +433,12 @@ export default function App() {
                 className={`card ${p.status}`}
                 onClick={() => setOpen(p)}
               >
-                <div className="art" style={{ "--h": (i * 57 + 250) % 360 }}>
-                  <span>{p.icon}</span>
+                <div className="art project-art" style={{ "--h": (i * 57 + 210) % 360 }}>
+                  {p.image ? (
+                    <img src={p.image} alt={`${p.title} project preview`} />
+                  ) : (
+                    <span>{p.icon}</span>
+                  )}
                   <em className="badge">{p.status}</em>
                 </div>
                 <div className="body">
@@ -452,30 +462,65 @@ export default function App() {
         <section id="skills">
           <Reveal>
             <h2>My skill set</h2>
-            <div className="filters">
-              {Object.keys(skills).map((k) => (
-                <button
-                  key={k}
-                  aria-pressed={cat === k}
-                  onClick={() => setCat(k)}
+            <div className="skill-grid">
+              {Object.entries(skills).map(([category, items]) => (
+                <article
+                  className={`skill-card${category === "Programming Languages" ? " skill-card-featured" : ""}`}
+                  key={category}
                 >
-                  {k}
-                </button>
+                  <h3>{category}</h3>
+                  <div className="skillpop">
+                    {items.map((item, i) => (
+                      <span key={item} style={{ animationDelay: i * 70 + "ms" }}>
+                        <Ico name={item} />
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </article>
               ))}
             </div>
-            <div className="skillpop" key={cat}>
-              {skills[cat].map((x, i) => (
-                <span key={x} style={{ animationDelay: i * 70 + "ms" }}>
-                  <Ico name={x} />
-                  {x}
-                </span>
+          </Reveal>
+        </section>
+
+        <section id="education">
+          <Reveal>
+            <h2>Education</h2>
+            <div className="education-list">
+              {education.map((item) => (
+                <article className="education-card" key={item.degree}>
+                  <div className="education-mark">🎓</div>
+                  <div>
+                    <h3>{item.degree}</h3>
+                    <p className="org">{item.institution}</p>
+                    <p className="when">{item.period} · {item.detail}</p>
+                  </div>
+                </article>
               ))}
             </div>
-            <ul className="edu">
-              {education.map((e) => (
-                <li key={e}>{e}</li>
+          </Reveal>
+        </section>
+
+        <section id="achievements">
+          <Reveal>
+            <h2>Achievements</h2>
+            <div className="achievement-grid">
+              {achievements.map((item) => (
+                <article className="achievement-card" key={item}>
+                  <span aria-hidden="true">🏆</span>
+                  <p>{item}</p>
+                </article>
               ))}
-            </ul>
+            </div>
+            <h2 className="cert-title">Certifications</h2>
+            <div className="certification-list">
+              {certifications.map((item) => (
+                <div className="certification-card" key={item}>
+                  <span aria-hidden="true">✓</span>
+                  <p>{item}</p>
+                </div>
+              ))}
+            </div>
           </Reveal>
         </section>
 
@@ -488,6 +533,10 @@ export default function App() {
             <p className="org">
               Prefer traditional methods?{" "}
               <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            </p>
+            <p className="org coding-note">
+              Some of my best coding sessions happen late at night—with a good
+              playlist and lots of ice cream!
             </p>
           </Reveal>
         </section>
@@ -512,6 +561,13 @@ export default function App() {
             >
               ✕
             </button>
+            {open.image && (
+              <img
+                className="sheet-preview"
+                src={open.image}
+                alt={`${open.title} project preview`}
+              />
+            )}
             <span className={`pill ${open.status}`}>{open.status}</span>
             <h3>
               {open.icon} {open.title}

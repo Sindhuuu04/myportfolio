@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#172554"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <g stroke="#67e8f9" stroke-width="3" opacity=".55"><path d="M320 180L160 88M320 180l160-92M320 180l-160 92M320 180l160 92"/></g>
+  <circle cx="320" cy="180" r="58" fill="#dbeafe"/><circle cx="320" cy="180" r="42" fill="#2563eb"/>
+  <rect x="302" y="139" width="36" height="18" rx="9" fill="#dbeafe"/><circle cx="308" cy="180" r="7" fill="#fff"/><circle cx="332" cy="180" r="7" fill="#fff"/>
+  <g><rect x="92" y="48" width="136" height="80" rx="16" fill="#eff6ff"/><text x="160" y="82" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#1e3a8a">Product</text><text x="160" y="108" text-anchor="middle" font-family="Arial" font-size="14" fill="#64748b">Requirements</text></g>
+  <g><rect x="412" y="48" width="136" height="80" rx="16" fill="#ecfeff"/><text x="480" y="82" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#155e75">Architect</text><text x="480" y="108" text-anchor="middle" font-family="Arial" font-size="14" fill="#64748b">System design</text></g>
+  <g><rect x="92" y="232" width="136" height="80" rx="16" fill="#fff"/><text x="160" y="266" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#1e3a8a">Backend</text><text x="160" y="292" text-anchor="middle" font-family="Arial" font-size="14" fill="#64748b">APIs + data</text></g>
+  <g><rect x="412" y="232" width="136" height="80" rx="16" fill="#fff"/><text x="480" y="266" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#155e75">Tester</text><text x="480" y="292" text-anchor="middle" font-family="Arial" font-size="14" fill="#64748b">Quality checks</text></g>
+</svg>
